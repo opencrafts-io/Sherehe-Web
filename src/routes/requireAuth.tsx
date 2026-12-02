@@ -2,12 +2,15 @@ import { useEffect } from "react";
 import {
     Outlet,
     useLocation,
+    useNavigate,
 } from "react-router-dom";
 import appLocalStorage from "../utils/appLocalStorage";
 import { useAuthDialog } from "../pages/AuthDialogContext/context/useAuthDialog";
 
 function RequireAuth() {
     const location = useLocation();
+    const navigate = useNavigate();
+
     const { openLoginDialog } = useAuthDialog();
 
     const accessToken = appLocalStorage.getAccessToken();
@@ -21,7 +24,7 @@ function RequireAuth() {
     }, [accessToken, location.pathname, location.search, openLoginDialog]);
 
     if (!accessToken) {
-        //In future, navigate to dashboard
+        navigate("/dashboard");
         return;
     }
 

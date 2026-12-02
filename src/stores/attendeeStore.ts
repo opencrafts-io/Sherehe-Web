@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { getErrorMessage } from "../utils/getErrorMessage";
 import type { Attendee } from "../models/attendee";
 import attendeeService from "../services/attendeeService";
+import appLocalStorage from "../utils/appLocalStorage";
 
 interface EventAttendeeState {
     isLoading: boolean;
@@ -29,6 +30,27 @@ const useAttendeesStore = create<AttendeeState>()((set) => ({
             }
         }));
         try {
+            const accessTokens = appLocalStorage.getAccessToken();
+            const refreshTokens = appLocalStorage.getRefreshToken();
+
+            /* 
+                This is to facilitate new users to the application
+                who have no access or refresh tokens so it should just return empty attendees
+            */
+            if (!accessTokens || !refreshTokens) {
+                set((state) => ({
+                    attendeesByEventId: {
+                        ...state.attendeesByEventId,
+                        [eventId]: {
+                            isLoading: false,
+                            attendees: [],
+                            error: null,
+                        },
+                    },
+                }));
+                return;
+            }
+
             const paginatedAttendees = await attendeeService.getAttendeesByEventId(page, limit, eventId);
 
             set((state) => ({
