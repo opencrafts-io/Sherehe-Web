@@ -9,14 +9,17 @@ interface PaymentState {
     isConfirmingPayment: boolean;
     freeEventBooked: boolean;
     error: string | null;
+    stkPushError: string | null;
+    confirmPaymentError: string | null;
     stkSent: boolean;
     transId: string | null;
     confirmedPayment: ConfirmPayment | null;
 
     confirmFreeEvent: (ticketId: string, ticketQuantity: number) => Promise<boolean>;
-    stkPush: (ticketId: string, ticketQuantity: number, phoneNumber: string) => void;
+    stkPush: (ticketId: string, ticketQuantity: number, phoneNumber: string) => Promise<boolean>;
     confirmPayment: () => Promise<boolean>;
     resetFreeEvent: () => void;
+    resetPaidEvent: () => void;
 
 }
 
@@ -26,6 +29,8 @@ const usePaymentStore = create<PaymentState>()((set, get) => ({
     isConfirmingPayment: false,
     freeEventBooked: false,
     error: null,
+    stkPushError: null,
+    confirmPaymentError: null,
     stkSent: false,
     transId: null,
     confirmedPayment: null,
@@ -69,7 +74,7 @@ const usePaymentStore = create<PaymentState>()((set, get) => ({
         try {
             set({
                 isSendingStkPush: true,
-                error: null,
+                stkPushError: null,
                 stkSent: false,
                 transId: null,
             });
@@ -78,24 +83,26 @@ const usePaymentStore = create<PaymentState>()((set, get) => ({
 
             set({
                 isSendingStkPush: false,
-                error: null,
+                stkPushError: null,
                 stkSent: true,
                 transId: paymentModel.transId,
             });
+            return true;
         } catch (error) {
             set({
                 isSendingStkPush: false,
-                error: getErrorMessage(error),
+                stkPushError: getErrorMessage(error),
                 stkSent: false,
                 transId: null,
             });
+            return false;
         }
     },
     confirmPayment: async () => {
         try {
             set({
                 isConfirmingPayment: true,
-                error: null,
+                confirmPaymentError: null,
                 confirmedPayment: null,
             });
 
@@ -109,7 +116,7 @@ const usePaymentStore = create<PaymentState>()((set, get) => ({
 
             set({
                 isConfirmingPayment: false,
-                error: null,
+                confirmPaymentError: null,
                 confirmedPayment: confirmedPaymentModel,
             });
 
@@ -121,12 +128,23 @@ const usePaymentStore = create<PaymentState>()((set, get) => ({
         } catch (error) {
             set({
                 isConfirmingPayment: false,
-                error: getErrorMessage(error),
+                confirmPaymentError: getErrorMessage(error),
                 confirmedPayment: null,
             });
 
             return false;
         }
+    },
+    resetPaidEvent: () => {
+        set({
+            isSendingStkPush: false,
+            stkPushError: null,
+            confirmPaymentError: null,
+            stkSent: false,
+            transId: null,
+            isConfirmingPayment: false,
+            confirmedPayment: null,
+        });
     },
 }));
 
