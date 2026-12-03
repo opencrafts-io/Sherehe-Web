@@ -5,7 +5,7 @@ import ErrorPaymentDialogue from "./errorPaymentDialogue";
 import { CircularProgress } from "@mui/material";
 import { useNavigationToEventTickets } from "../utils/navigationHook";
 
-function PaymentButtons({ phoneNumber, ticketId, ticketQuantity, eventId }: { phoneNumber: string, ticketId?: string, ticketQuantity: number, eventId: string }) {
+function PaymentButtons({ phoneNumber, ticketId, ticketQuantity, eventId }: { phoneNumber: string, ticketId: string | null, ticketQuantity: number, eventId: string }) {
     const { isSendingStkPush, isConfirmingPayment, stkPush, error, stkSent, confirmPayment } = usePaymentStore(
         useShallow(
             (state) => ({
@@ -31,6 +31,7 @@ function PaymentButtons({ phoneNumber, ticketId, ticketQuantity, eventId }: { ph
     };
 
     const handleStkPush = () => {
+        console.log(`Ticket id is ${ticketId}`);
         if (!ticketId) {
             setShowError(true);
             setErrorShown("Please Select a ticket before paying for a ticket");

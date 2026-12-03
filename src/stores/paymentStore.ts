@@ -7,15 +7,16 @@ interface PaymentState {
     isLoading: boolean;
     isSendingStkPush: boolean;
     isConfirmingPayment: boolean;
+    freeEventBooked: boolean;
     error: string | null;
     stkSent: boolean;
     transId: string | null;
-    freeEventBooked: boolean;
     confirmedPayment: ConfirmPayment | null;
 
-    confirmFreeEvent: (ticketId: string, ticketQuantity: number) => void;
+    confirmFreeEvent: (ticketId: string, ticketQuantity: number) => Promise<boolean>;
     stkPush: (ticketId: string, ticketQuantity: number, phoneNumber: string) => void;
     confirmPayment: () => Promise<boolean>;
+    resetFreeEvent: () => void;
 
 }
 
@@ -23,34 +24,46 @@ const usePaymentStore = create<PaymentState>()((set, get) => ({
     isLoading: false,
     isSendingStkPush: false,
     isConfirmingPayment: false,
+    freeEventBooked: false,
     error: null,
     stkSent: false,
     transId: null,
-    freeEventBooked: false,
     confirmedPayment: null,
     confirmFreeEvent: async (ticketId: string, ticketQuantity: number) => {
         try {
             set({
                 isLoading: true,
-                error: null,
                 freeEventBooked: false,
+                error: null,
             });
+            console.log("Entered confirm free event");
 
             await paymentService.purchaseTicket(ticketId, ticketQuantity);
 
             set({
                 isLoading: false,
-                error: null,
                 freeEventBooked: true,
+                error: null,
             });
+
+            return true;
 
         } catch (error) {
             set({
                 isLoading: false,
-                error: getErrorMessage(error),
                 freeEventBooked: false,
+                error: getErrorMessage(error),
             });
+
+            return false;
         }
+    },
+    resetFreeEvent: () => {
+        set({
+            isLoading: false,
+            freeEventBooked: false,
+            error: null,
+        });
     },
     stkPush: async (ticketId: string, ticketQuantity: number, phoneNumber: string) => {
         try {

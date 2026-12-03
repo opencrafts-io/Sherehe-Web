@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import PaymentButtons from "./paymentButtons";
 import FreeTicketConfirmationButton from "./freeTicketConfirmationButton";
 
-function PaymentSectionWeb({ phoneNumber, setPhoneNumber, isFreeEvent, ticketId, ticketQuantity, eventId }: { phoneNumber: string, setPhoneNumber: (value: string) => void, isFreeEvent: boolean, ticketId?: string, ticketQuantity: number, eventId: string }) {
+function PaymentSectionWeb({ phoneNumber, setPhoneNumber, isFreeEvent, ticketId, ticketQuantity, eventId }: { phoneNumber: string, setPhoneNumber: (value: string) => void, isFreeEvent: boolean, ticketId: string | null, ticketQuantity: number, eventId: string }) {
     return (
         <>
             {isFreeEvent ? (

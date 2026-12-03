@@ -20,4 +20,5 @@ export function mapPaymentDtoToPayment(dto: PaymentDto): Payment {
 export interface ConfirmPayment {
     status: string;
     attendee: Attendee[] | null;
+    error?: string;
 }

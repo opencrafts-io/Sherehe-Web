@@ -21,7 +21,7 @@ function TicketPayment({
 }: {
     total: number,
     phoneNumber: string,
-    ticketId?: string,
+    ticketId: string | null,
     ticketQuantity: number,
     isFreeEvent: boolean,
     setPhoneNumber: (value: string) => void,

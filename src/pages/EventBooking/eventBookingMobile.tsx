@@ -84,7 +84,7 @@ function EventBookingMobile({
                         phoneNumber={phoneNumber}
                         setPhoneNumber={setPhoneNumber}
                         previousPage={previousPage}
-                        ticketId={selectedTicket?.id}
+                        ticketId={selectedTicket?.id ?? null}
                         ticketQuantity={quantity}
                         isFreeEvent={isFreeEvent}
                         eventId={event.id}

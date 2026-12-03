@@ -1,17 +1,18 @@
 import { useShallow } from "zustand/react/shallow";
 import usePaymentStore from "../../../stores/paymentStore";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CircularProgress } from "@mui/material";
 import ErrorPaymentDialogue from "./errorPaymentDialogue";
 import { useNavigationToEventTickets } from "../utils/navigationHook";
 import AppSnackbar from "../../../components/ui/appSnackbar";
 
-function FreeTicketConfirmationButton({ ticketId, ticketQuantity, eventId }: { ticketId?: string, ticketQuantity: number, eventId: string }) {
-    const { isLoading, confirmFreeEvent, freeEventBooked, error } = usePaymentStore(
+function FreeTicketConfirmationButton({ ticketId, ticketQuantity, eventId }: { ticketId: string | null, ticketQuantity: number, eventId: string }) {
+    const { isLoading, confirmFreeEvent, resetFreeEvent, freeEventBooked, error } = usePaymentStore(
         useShallow(
             (state) => ({
                 isLoading: state.isLoading,
                 confirmFreeEvent: state.confirmFreeEvent,
+                resetFreeEvent: state.resetFreeEvent,
                 freeEventBooked: state.freeEventBooked,
                 error: state.error,
             })
@@ -30,21 +31,32 @@ function FreeTicketConfirmationButton({ ticketId, ticketQuantity, eventId }: { t
         setShowError(false);
     };
 
+    useEffect(() => {
+        resetFreeEvent();
+    }, [resetFreeEvent]);
+
+    useEffect(() => {
+        if (!error) return;
+
+        setShowError(true);
+        setErrorShown(error ?? "An error occurred");
+    }, [error]);
+
     const handleBookTicket = async () => {
         if (!ticketId) {
             setShowError(true);
             setErrorShown("An error occurred");
+            return;
         }
 
-        await confirmFreeEvent(ticketId!, ticketQuantity);
-        if (freeEventBooked) {
+        const success = await confirmFreeEvent(ticketId!, ticketQuantity);
+
+        if (success) {
+            // Navigate to tickets
             setSnackbarOpen(true);
             setTimeout(() => {
                 navigationToEventTickets(eventId);
             }, 1500);
-        } else {
-            setShowError(true);
-            setErrorShown(error ?? "An error occurred");
         }
     };
 
@@ -54,7 +66,7 @@ function FreeTicketConfirmationButton({ ticketId, ticketQuantity, eventId }: { t
                 <button
                     type="button"
                     onClick={handleBookTicket}
-                    disabled={isLoading}
+                    disabled={isLoading || freeEventBooked}
                     className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 font-semibold text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                     {isLoading ? (

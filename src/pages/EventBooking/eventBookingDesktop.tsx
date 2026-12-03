@@ -271,7 +271,7 @@ function EventBookingDesktop({
                                         isFreeEvent={isFreeEvent}
                                         phoneNumber={phoneNumber}
                                         setPhoneNumber={setPhoneNumber}
-                                        ticketId={selectedTicket?.id ?? ''}
+                                        ticketId={selectedTicket?.id ?? null}
                                         ticketQuantity={quantity}
                                         eventId={event.id}
                                     />
