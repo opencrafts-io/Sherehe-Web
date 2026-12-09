@@ -1,16 +1,14 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUsers } from "@fortawesome/free-solid-svg-icons";
-import type { Attendee } from "../../../models/attendee";
 import { getInitials } from "../../../utils/utils";
+import useAttendeesStore from "../../../stores/attendeeStore";
 
-function AttendeesListing({
-    isLoading,
-    attendees,
-}: {
-    isLoading: boolean;
-    attendees: Attendee[];
-}) {
-    if (isLoading) {
+function AttendeesListing({ eventId }: { eventId: string }) {
+    const eventAttendees = useAttendeesStore(
+        (state) => state.attendeesByEventId[eventId]
+    );
+    
+    if (eventAttendees.isLoading) {
         return (
             <div className="mt-4 grid grid-cols-1 gap-3">
                 {[1, 2, 3].map((item) => (
@@ -32,7 +30,7 @@ function AttendeesListing({
         );
     }
 
-    if (attendees.length === 0) {
+    if (eventAttendees.attendees.length === 0) {
         return (
             <div className="mt-4 flex flex-col items-center justify-center rounded-xl border border-dashed border-gray-300 bg-gray-50 px-6 py-10 text-center">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-95">
@@ -55,7 +53,7 @@ function AttendeesListing({
 
     return (
         <div className="mt-4 grid grid-cols-1 gap-3">
-            {attendees.map((attendee) => (
+            {eventAttendees.attendees.map((attendee) => (
                 <div
                     key={attendee.id}
                     className="flex items-center gap-5 rounded-xl border border-gray-200 bg-white p-3"

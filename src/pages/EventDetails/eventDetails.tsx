@@ -10,7 +10,6 @@ import {
     formatEventDateTime,
     isEventMultiday,
 } from "../CreateEvent/utils/eventUtils";
-import useAttendeesStore from "../../stores/attendeeStore";
 import AttendeesListing from "./components/attendeesListing";
 import DateLocationComponent from "../EventBooking/components/dateLocationComponent";
 import GlobalErrorBoundary from "../../components/errorBoundary/globalErrorBoundary";
@@ -24,16 +23,16 @@ function EventDetails() {
         (state) => state.paginatedEvents
     );
 
-    const event = paginatedEvents?.data.find(
-        (event) => event.id === id
-    );
-
     const resetPaidEvent = usePaymentStore((state) => state.resetPaidEvent);
 
     const handleBooking = () => {
         resetPaidEvent();
         navigate("booking");
     };
+
+    const event = paginatedEvents?.data.find(
+        (event) => event.id === id
+    );
 
     if (!event) {
         return (
@@ -49,10 +48,6 @@ function EventDetails() {
     } = formatEventDateTime(
         event.startDate,
         event.endDate
-    );
-
-    const eventAttendees = useAttendeesStore(
-        (state) => state.attendeesByEventId[event.id]
     );
 
     const isMultidayEvent = isEventMultiday(
@@ -193,12 +188,7 @@ function EventDetails() {
                             </h2>
 
                             <AttendeesListing
-                                isLoading={
-                                    eventAttendees?.isLoading ?? true
-                                }
-                                attendees={
-                                    eventAttendees?.attendees ?? []
-                                }
+                                eventId={event.id}
                             />
                         </div>
                     </div>
