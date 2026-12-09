@@ -30,6 +30,8 @@ function PaymentButtons({ phoneNumber, ticketId, ticketQuantity, eventId }: { ph
 
     const [snackbarOpen, setSnackbarOpen] = useState(false);
 
+    const [snackbarMessage, setSnackbarMessage] = useState("");
+
     const navigationToEventTickets = useNavigationToEventTickets();
 
 
@@ -84,6 +86,7 @@ function PaymentButtons({ phoneNumber, ticketId, ticketQuantity, eventId }: { ph
 
         if (success) {
             setSnackbarOpen(true);
+            setSnackbarMessage("A Prompt has been sent to your phone");
         }
     };
 
@@ -149,7 +152,7 @@ function PaymentButtons({ phoneNumber, ticketId, ticketQuantity, eventId }: { ph
 
                 <AppSnackbar
                     open={snackbarOpen}
-                    message="A Prompt has been sent to your phone"
+                    message={snackbarMessage}
                     severity='success'
                     onClose={() => setSnackbarOpen(false)}
                 />
