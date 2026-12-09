@@ -41,7 +41,6 @@ const usePaymentStore = create<PaymentState>()((set, get) => ({
                 freeEventBooked: false,
                 error: null,
             });
-            console.log("Entered confirm free event");
 
             await paymentService.purchaseTicket(ticketId, ticketQuantity);
 
@@ -109,6 +108,10 @@ const usePaymentStore = create<PaymentState>()((set, get) => ({
             const transId = get().transId;
 
             if (!transId) {
+                set({
+                    isConfirmingPayment: false,
+                    confirmPaymentError: "Something wrong happened, please try again",
+                });
                 return false;
             }
 
@@ -123,6 +126,9 @@ const usePaymentStore = create<PaymentState>()((set, get) => ({
             if (confirmedPaymentModel.status === "SUCCESS" && confirmedPaymentModel.attendee) {
                 return true;
             } else {
+                set({
+                    confirmPaymentError: confirmedPaymentModel.error,
+                });
                 return false;
             }
         } catch (error) {

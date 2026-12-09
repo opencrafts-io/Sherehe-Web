@@ -14,6 +14,7 @@ import useAttendeesStore from "../../stores/attendeeStore";
 import AttendeesListing from "./components/attendeesListing";
 import DateLocationComponent from "../EventBooking/components/dateLocationComponent";
 import GlobalErrorBoundary from "../../components/errorBoundary/globalErrorBoundary";
+import usePaymentStore from "../../stores/paymentStore";
 
 function EventDetails() {
     const { id } = useParams();
@@ -27,7 +28,10 @@ function EventDetails() {
         (event) => event.id === id
     );
 
+    const resetPaidEvent = usePaymentStore((state) => state.resetPaidEvent);
+
     const handleBooking = () => {
+        resetPaidEvent();
         navigate("booking");
     };
 
@@ -47,13 +51,13 @@ function EventDetails() {
         event.endDate
     );
 
+    const eventAttendees = useAttendeesStore(
+        (state) => state.attendeesByEventId[event.id]
+    );
+
     const isMultidayEvent = isEventMultiday(
         event.startDate,
         event.endDate
-    );
-
-    const eventAttendees = useAttendeesStore(
-        (state) => state.attendeesByEventId[event.id]
     );
 
     return (
