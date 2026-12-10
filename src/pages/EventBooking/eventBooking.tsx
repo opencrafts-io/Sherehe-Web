@@ -28,19 +28,34 @@ export interface EventBookingProps {
 function EventBooking() {
     const [quantity, setQuantity] = useState(1);
 
-    const increaseQuantity = () => {
-        setQuantity((prev) => prev + 1);
-    };
+    const [selectedTicket, setSelectTicket] = useState<TicketModel | null>(null);
 
-    const decreaseQuantity = () => {
-        setQuantity((prev) => Math.max(1, prev - 1));
-    };
+    const [phoneNumber, setPhoneNumber] = useState("");
+
+    const { isLoading, tickets, error } = useTicketStore(
+        useShallow((state) => ({
+            isLoading: state.isLoading,
+            tickets: state.tickets,
+            error: state.error,
+            getTicketsByEventId: state.getTicketsByEventId,
+        }))
+    );
 
     const { id } = useParams();
 
     const paginatedEvents = useEventsStore(
         (state) => state.paginatedEvents
     );
+
+    useEffect(() => {
+        if (
+            isFreeEvent &&
+            selectedTicket === null
+        ) {
+            chooseTicket(tickets[0]);
+        }
+    }, [tickets, selectedTicket]);
+
     const event = paginatedEvents?.data.find((event) => event.id === id);
 
     if (!event) {
@@ -53,45 +68,24 @@ function EventBooking() {
         );
     }
 
-    const [selectedTicket, setSelectTicket] = useState<TicketModel | null>(null);
+    const increaseQuantity = () => {
+        setQuantity((prev) => prev + 1);
+    };
+
+    const decreaseQuantity = () => {
+        setQuantity((prev) => Math.max(1, prev - 1));
+    };
+
     const chooseTicket = (ticket: TicketModel) => {
         setSelectTicket(ticket);
     };
 
-    const [phoneNumber, setPhoneNumber] = useState("");
-
     const total = selectedTicket ? selectedTicket.ticketPrice * quantity : 0;
-
-    const { isLoading, tickets, error, getTicketsByEventId } = useTicketStore(
-        useShallow((state) => ({
-            isLoading: state.isLoading,
-            tickets: state.tickets,
-            error: state.error,
-            getTicketsByEventId: state.getTicketsByEventId,
-        }))
-    );
 
     const isFreeEvent =
         tickets.length === 1 && tickets[0].ticketPrice === 0;
 
     const freeTicket = isFreeEvent ? tickets[0] : null;
-
-    const loadTickets = () => {
-        getTicketsByEventId(event.id);
-    };
-
-    useEffect(() => {
-        loadTickets();
-    }, [getTicketsByEventId]);
-
-    useEffect(() => {
-        if (
-            isFreeEvent &&
-            selectedTicket === null
-        ) {
-            chooseTicket(tickets[0]);
-        }
-    }, [tickets, selectedTicket, chooseTicket]);
 
     const bookingProps: EventBookingProps = {
         event,

@@ -14,6 +14,7 @@ import AttendeesListing from "./components/attendeesListing";
 import DateLocationComponent from "../EventBooking/components/dateLocationComponent";
 import GlobalErrorBoundary from "../../components/errorBoundary/globalErrorBoundary";
 import usePaymentStore from "../../stores/paymentStore";
+import useTicketStore from "../../stores/ticketStore";
 
 function EventDetails() {
     const { id } = useParams();
@@ -25,10 +26,8 @@ function EventDetails() {
 
     const resetPaidEvent = usePaymentStore((state) => state.resetPaidEvent);
 
-    const handleBooking = () => {
-        resetPaidEvent();
-        navigate("booking");
-    };
+    const getTicketsByEventId = useTicketStore((state) => state.getTicketsByEventId);
+
 
     const event = paginatedEvents?.data.find(
         (event) => event.id === id
@@ -39,6 +38,12 @@ function EventDetails() {
             <GlobalErrorBoundary />
         );
     }
+
+    const handleBooking = () => {
+        resetPaidEvent();
+        getTicketsByEventId(event.id);
+        navigate("booking");
+    };
 
     const {
         startDate,
