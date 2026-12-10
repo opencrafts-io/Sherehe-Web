@@ -3,8 +3,7 @@ import usePaymentStore from "../../../stores/paymentStore";
 import { useEffect, useState } from "react";
 import { CircularProgress } from "@mui/material";
 import ErrorPaymentDialogue from "./errorPaymentDialogue";
-import { useNavigationToEventTickets } from "../utils/navigationHook";
-import AppSnackbar from "../../../components/ui/appSnackbar";
+import { useNavigate } from "react-router-dom";
 
 function FreeTicketConfirmationButton({ ticketId, ticketQuantity, eventId }: { ticketId: string | null, ticketQuantity: number, eventId: string }) {
     const { isLoading, confirmFreeEvent, resetFreeEvent, freeEventBooked, error } = usePaymentStore(
@@ -23,13 +22,7 @@ function FreeTicketConfirmationButton({ ticketId, ticketQuantity, eventId }: { t
 
     const [errorShown, setErrorShown] = useState<string | null>(null);
 
-    const [snackbarOpen, setSnackbarOpen] = useState(false);
-
-    const navigationToEventTickets = useNavigationToEventTickets();
-
-    const closeDialog = () => {
-        setShowError(false);
-    };
+    const navigate = useNavigate();
 
     useEffect(() => {
         resetFreeEvent();
@@ -42,6 +35,10 @@ function FreeTicketConfirmationButton({ ticketId, ticketQuantity, eventId }: { t
         setErrorShown(error ?? "An error occurred");
     }, [error]);
 
+    const closeDialog = () => {
+        setShowError(false);
+    };
+
     const handleBookTicket = async () => {
         if (!ticketId) {
             setShowError(true);
@@ -52,11 +49,7 @@ function FreeTicketConfirmationButton({ ticketId, ticketQuantity, eventId }: { t
         const success = await confirmFreeEvent(ticketId!, ticketQuantity);
 
         if (success) {
-            // Navigate to tickets
-            setSnackbarOpen(true);
-            setTimeout(() => {
-                navigationToEventTickets(eventId);
-            }, 1500);
+            navigate(`/event/${eventId}/free-ticket-booked`);
         }
     };
 
@@ -81,13 +74,6 @@ function FreeTicketConfirmationButton({ ticketId, ticketQuantity, eventId }: { t
                         "Book Ticket"
                     )}
                 </button>
-
-                <AppSnackbar
-                    open={snackbarOpen}
-                    message="Ticket Booked Successfully"
-                    severity='success'
-                    onClose={() => setSnackbarOpen(false)}
-                />
 
                 {/* Error Dialog */}
                 <ErrorPaymentDialogue

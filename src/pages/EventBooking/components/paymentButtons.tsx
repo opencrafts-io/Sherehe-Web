@@ -3,8 +3,8 @@ import usePaymentStore from "../../../stores/paymentStore";
 import { useEffect, useState } from "react";
 import ErrorPaymentDialogue from "./errorPaymentDialogue";
 import { CircularProgress } from "@mui/material";
-import { useNavigationToEventTickets } from "../utils/navigationHook";
 import AppSnackbar from "../../../components/ui/appSnackbar";
+import { useNavigate } from "react-router-dom";
 
 function PaymentButtons({ phoneNumber, ticketId, ticketQuantity, eventId }: { phoneNumber: string, ticketId: string | null, ticketQuantity: number, eventId: string }) {
     const { isSendingStkPush, isConfirmingPayment, stkPush, confirmPaymentError, stkPushError, stkSent, confirmPayment } = usePaymentStore(
@@ -32,8 +32,7 @@ function PaymentButtons({ phoneNumber, ticketId, ticketQuantity, eventId }: { ph
 
     const [snackbarMessage, setSnackbarMessage] = useState("");
 
-    const navigationToEventTickets = useNavigationToEventTickets();
-
+    const navigate = useNavigate();
 
     useEffect(() => {
         if (!stkPushError && !confirmPaymentError) return;
@@ -104,7 +103,7 @@ function PaymentButtons({ phoneNumber, ticketId, ticketQuantity, eventId }: { ph
 
         if (!success) return;
 
-        navigationToEventTickets(eventId);
+        navigate(`/event/${eventId}/payment-confirmation`);
     };
 
     const isLoading = isSendingStkPush || isConfirmingPayment;

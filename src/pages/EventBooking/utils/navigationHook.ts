@@ -4,6 +4,6 @@ export function useNavigationToEventTickets() {
     const navigate = useNavigate();
 
     return (eventId: string) => {
-        navigate(`/my-ticket/event/${eventId}`);
+        navigate(`/my-ticket/event/${eventId}`, { replace: true });
     };
 }

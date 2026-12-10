@@ -16,6 +16,8 @@ import OrganizerDashboard from "../pages/organizerDashboard/organizerDashboard";
 import RequireAuth from "./requireAuth";
 import RootLayout from "./routeLayout";
 import GlobalErrorBoundary from "../components/errorBoundary/globalErrorBoundary";
+import PaymentConfirmation from "../pages/EventBooking/paymentConfirmation";
+import FreeTicketBooked from "../pages/EventBooking/freeTicketBooked";
 
 export const router = createBrowserRouter([
     {
@@ -39,6 +41,14 @@ export const router = createBrowserRouter([
                             {
                                 path: "events/:id/booking",
                                 element: <EventBooking />,
+                            },
+                            {
+                                path: "event/:id/payment-confirmation",
+                                element: <PaymentConfirmation />
+                            },
+                            {
+                                path: "event/:id/free-ticket-booked",
+                                element: <FreeTicketBooked />
                             },
                             {
                                 path: "create-event",
