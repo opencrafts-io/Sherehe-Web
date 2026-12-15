@@ -110,7 +110,7 @@ function TicketSelection({
                 {/* Tickets */}
                 {isFreeEvent ? (
                     // Free event
-                    <div className="overflow-hidden rounded-2xl border border-primary bg-primary/5 p-4">
+                    <div className="overflow-hidden rounded-2xl border border-primary p-4">
                         <div className="flex items-center justify-between">
                             <div>
                                 <h3 className="font-semibold text-gray-900">
@@ -152,8 +152,8 @@ function TicketSelection({
                                 <div
                                     key={ticket.id}
                                     className={`overflow-hidden rounded-2xl border bg-white transition-all ${isSelected
-                                            ? "border-primary ring-1 ring-primary/30"
-                                            : "border-gray-200 hover:border-gray-300"
+                                        ? "border-primary ring-1 ring-primary/30"
+                                        : "border-gray-200 hover:border-gray-300"
                                         }`}
                                 >
                                     {/* Ticket */}
@@ -167,8 +167,8 @@ function TicketSelection({
                                             {/* Radio */}
                                             <div
                                                 className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition ${isSelected
-                                                        ? "border-primary"
-                                                        : "border-gray-300"
+                                                    ? "border-primary"
+                                                    : "border-gray-300"
                                                     }`}
                                             >
                                                 {isSelected && (
@@ -211,7 +211,7 @@ function TicketSelection({
                         })}
                     </div>
                 )}
-                
+
                 {/* Empty state */}
                 {!isLoading &&
                     !error &&
