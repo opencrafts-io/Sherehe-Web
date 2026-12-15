@@ -1,13 +1,12 @@
 import {
-    faCircleInfo,
     faMobileScreenButton,
-    faPhone,
     faArrowLeft,
     faShieldHalved,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import PaymentButtons from "../components/paymentButtons";
 import FreeTicketConfirmationButton from "../components/freeTicketConfirmationButton";
+import MpesaPhoneNumber from "../components/mpesaPhoneNumber";
 
 function TicketPayment({
     total,
@@ -130,55 +129,7 @@ function TicketPayment({
 
                         {/* Form */}
                         <div className="p-5">
-
-                            <label
-                                htmlFor="phone-number"
-                                className="mb-2 block text-sm font-semibold text-gray-700"
-                            >
-                                M-Pesa Phone Number
-                            </label>
-
-                            <div className="flex overflow-hidden rounded-xl border border-gray-300 bg-white transition focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10">
-
-                                {/* Phone icon */}
-                                <div className="flex items-center px-3 text-gray-400">
-                                    <FontAwesomeIcon
-                                        icon={faPhone}
-                                    />
-                                </div>
-
-                                {/* Country code */}
-                                <div className="flex items-center border-l border-gray-200 px-3 text-sm font-medium text-gray-600">
-                                    +254
-                                </div>
-
-                                {/* Number */}
-                                <input
-                                    id="phone-number"
-                                    type="tel"
-                                    inputMode="numeric"
-                                    placeholder="712 345 678"
-                                    value={phoneNumber}
-                                    onChange={(e) =>
-                                        setPhoneNumber(e.target.value)
-                                    }
-                                    className="min-w-0 flex-1 border-0 px-3 py-3 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:ring-0"
-                                />
-                            </div>
-
-                            {/* Information */}
-                            <div className="mt-3 flex items-start gap-2 rounded-lg bg-gray-50 p-3">
-                                <FontAwesomeIcon
-                                    icon={faCircleInfo}
-                                    className="mt-0.5 shrink-0 text-sm text-gray-400"
-                                />
-
-                                <p className="text-xs leading-relaxed text-gray-500">
-                                    Enter the M-Pesa number that you'd like
-                                    to use. You'll receive a secure payment
-                                    prompt on your phone.
-                                </p>
-                            </div>
+                            <MpesaPhoneNumber phoneNumber={phoneNumber} setPhoneNumber={setPhoneNumber} />
 
                             {/* Payment button */}
                             <div className="mt-5">

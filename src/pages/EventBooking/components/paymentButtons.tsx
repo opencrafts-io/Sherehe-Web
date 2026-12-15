@@ -59,6 +59,26 @@ function PaymentButtons({ phoneNumber, ticketId, ticketQuantity, eventId }: { ph
         setErrorTitle("Pay Now Error");
     };
 
+    const validatePhoneNumber = (phone: string) => {
+        const kenyanPhoneRegex = /^(7|1)\d{8}$/;
+
+        if (!phone) {
+            setShowError(true);
+            setErrorShown("Please Enter Phone number");
+            stkPushErrorTitle();
+            return false;
+        }
+
+        if (!kenyanPhoneRegex.test(phone)) {
+            setShowError(true);
+            setErrorShown("Enter a valid M-Pesa number (e.g. 712 345 678)");
+            stkPushErrorTitle();
+            return false;
+        }
+
+        return true;
+    };
+
     const handleStkPush = async () => {
         if (stkSent) {
             setShowError(true);
@@ -74,12 +94,9 @@ function PaymentButtons({ phoneNumber, ticketId, ticketQuantity, eventId }: { ph
             return;
         }
 
-        if (!phoneNumber) {
-            setShowError(true);
-            setErrorShown("Please Enter Phone number");
-            stkPushErrorTitle();
-            return;
-        }
+        const isPhoneValid = validatePhoneNumber(phoneNumber);
+
+        if (!isPhoneValid) return;
 
         const success = await stkPush(ticketId, ticketQuantity, phoneNumber);
 
