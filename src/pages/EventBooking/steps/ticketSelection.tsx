@@ -1,13 +1,9 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-    faMinus,
-    faPlus,
-} from "@fortawesome/free-solid-svg-icons";
 import { CircularProgress } from "@mui/material";
 import type { TicketModel } from "../../../models/ticket";
 import TicketErrorSection from "../components/ticketErrorSection";
 import type { EventModel } from "../../../models/event";
 import DateLocationComponent from "../components/dateLocationComponent";
+import QuantitySelector from "../components/quantitySelector";
 
 function TicketSelection({
     event,
@@ -21,7 +17,7 @@ function TicketSelection({
     freeTicket,
     increaseQuantity,
     decreaseQuantity,
-    chooseTicket,  
+    chooseTicket,
     nextPage,
 }: {
     event: EventModel;
@@ -35,7 +31,7 @@ function TicketSelection({
     freeTicket: TicketModel | null,
     increaseQuantity: () => void;
     decreaseQuantity: () => void;
-    chooseTicket: (ticket: TicketModel) => void; 
+    chooseTicket: (ticket: TicketModel) => void;
     nextPage: () => void;
 }) {
     return (
@@ -111,9 +107,10 @@ function TicketSelection({
                 )}
 
                 {/* Tickets */}
+                {/* Tickets */}
                 {isFreeEvent ? (
                     // Free event
-                    <div className="rounded-2xl border border-primary bg-primary/5 p-4">
+                    <div className="overflow-hidden rounded-2xl border border-primary bg-primary/5 p-4">
                         <div className="flex items-center justify-between">
                             <div>
                                 <h3 className="font-semibold text-gray-900">
@@ -135,37 +132,43 @@ function TicketSelection({
                                 </div>
                             </div>
                         </div>
+
+                        {/* Quantity */}
+                        {freeTicket && (
+                            <QuantitySelector
+                                quantity={quantity}
+                                increaseQuantity={increaseQuantity}
+                                decreaseQuantity={decreaseQuantity}
+                            />
+                        )}
                     </div>
                 ) : (
-                   <div className="flex flex-col gap-3">
+                    // Paid events
+                    <div className="flex flex-col gap-3">
                         {tickets.map((ticket) => {
-                            const isSelected =
-                                selectedTicket?.id === ticket.id;
+                            const isSelected = selectedTicket?.id === ticket.id;
 
                             return (
                                 <div
                                     key={ticket.id}
                                     className={`overflow-hidden rounded-2xl border bg-white transition-all ${isSelected
-                                        ? "border-primary ring-1 ring-primary/30"
-                                        : "border-gray-200 hover:border-gray-300"
+                                            ? "border-primary ring-1 ring-primary/30"
+                                            : "border-gray-200 hover:border-gray-300"
                                         }`}
                                 >
                                     {/* Ticket */}
                                     <button
                                         type="button"
-                                        onClick={() =>
-                                            chooseTicket(ticket)
-                                        }
+                                        onClick={() => chooseTicket(ticket)}
                                         className="flex w-full cursor-pointer items-center justify-between gap-4 p-4 text-left sm:p-5"
                                     >
                                         {/* Left */}
                                         <div className="flex min-w-0 items-center gap-3">
-
                                             {/* Radio */}
                                             <div
                                                 className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition ${isSelected
-                                                    ? "border-primary"
-                                                    : "border-gray-300"
+                                                        ? "border-primary"
+                                                        : "border-gray-300"
                                                     }`}
                                             >
                                                 {isSelected && (
@@ -188,72 +191,27 @@ function TicketSelection({
                                         {/* Price */}
                                         <div className="shrink-0 text-right">
                                             <p className="text-base font-bold text-gray-900 sm:text-lg">
-                                                Ksh{" "}
-                                                {ticket.ticketPrice}
+                                                Ksh {ticket.ticketPrice}
                                             </p>
                                         </div>
                                     </button>
 
                                     {/* Quantity */}
                                     {isSelected && (
-                                        <div className="border-t border-gray-100 bg-primary/5 px-4 py-4 sm:px-5">
-                                            <div className="flex items-center justify-between gap-4">
-
-                                                <div>
-                                                    <p className="text-sm font-semibold text-gray-900">
-                                                        Quantity
-                                                    </p>
-
-                                                    <p className="mt-0.5 text-xs text-gray-500">
-                                                        Number of tickets
-                                                    </p>
-                                                </div>
-
-                                                {/* Quantity control */}
-                                                <div className="flex shrink-0 items-center overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-
-                                                    <button
-                                                        type="button"
-                                                        onClick={
-                                                            decreaseQuantity
-                                                        }
-                                                        disabled={
-                                                            quantity === 1
-                                                        }
-                                                        className="flex h-10 w-10 cursor-pointer items-center justify-center text-gray-500 transition hover:bg-gray-50 hover:text-gray-900 disabled:cursor-not-allowed disabled:opacity-40"
-                                                    >
-                                                        <FontAwesomeIcon
-                                                            icon={faMinus}
-                                                            className="text-xs"
-                                                        />
-                                                    </button>
-
-                                                    <span className="flex h-10 min-w-10 items-center justify-center border-x border-gray-200 px-2 text-sm font-semibold text-gray-900">
-                                                        {quantity}
-                                                    </span>
-
-                                                    <button
-                                                        type="button"
-                                                        onClick={
-                                                            increaseQuantity
-                                                        }
-                                                        className="flex h-10 w-10 cursor-pointer items-center justify-center text-gray-500 transition hover:bg-gray-50 hover:text-gray-900"
-                                                    >
-                                                        <FontAwesomeIcon
-                                                            icon={faPlus}
-                                                            className="text-xs"
-                                                        />
-                                                    </button>
-                                                </div>
-                                            </div>
+                                        <div className="px-4 pb-4 sm:px-5">
+                                            <QuantitySelector
+                                                quantity={quantity}
+                                                increaseQuantity={increaseQuantity}
+                                                decreaseQuantity={decreaseQuantity}
+                                            />
                                         </div>
                                     )}
                                 </div>
                             );
                         })}
-                    </div> 
+                    </div>
                 )}
-
+                
                 {/* Empty state */}
                 {!isLoading &&
                     !error &&

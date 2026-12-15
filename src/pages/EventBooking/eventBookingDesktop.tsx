@@ -1,12 +1,8 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-    faPlus,
-    faMinus,
-} from "@fortawesome/free-solid-svg-icons";
 import type { EventBookingProps } from "./eventBooking";
 import { CircularProgress } from "@mui/material";
 import TicketErrorSection from "./components/ticketErrorSection";
 import PaymentSectionWeb from "./components/paymentSectionWeb";
+import QuantitySelector from "./components/quantitySelector";
 
 function EventBookingDesktop({
     event,
@@ -169,40 +165,7 @@ function EventBookingDesktop({
 
                                 {/* Quantity */}
                                 {tickets.length > 0 && selectedTicket && (
-                                    <div className="mt-6 flex items-center justify-between rounded-xl bg-gray-50 p-4">
-                                        <div>
-                                            <p className="font-semibold text-gray-900">
-                                                Quantity
-                                            </p>
-
-                                            <p className="mt-0.5 text-sm text-gray-500">
-                                                Number of tickets
-                                            </p>
-                                        </div>
-
-                                        <div className="flex items-center rounded-lg border border-gray-200 bg-white">
-                                            <button
-                                                type="button"
-                                                onClick={decreaseQuantity}
-                                                disabled={quantity === 1}
-                                                className="flex h-10 w-10 cursor-pointer items-center justify-center text-gray-500 transition hover:bg-gray-50 hover:text-gray-900 disabled:cursor-not-allowed disabled:opacity-40"
-                                            >
-                                                <FontAwesomeIcon icon={faMinus} />
-                                            </button>
-
-                                            <span className="flex h-10 w-10 items-center justify-center border-x border-gray-200 text-sm font-semibold text-gray-900">
-                                                {quantity}
-                                            </span>
-
-                                            <button
-                                                type="button"
-                                                onClick={increaseQuantity}
-                                                className="flex h-10 w-10 cursor-pointer items-center justify-center text-gray-500 transition hover:bg-gray-50 hover:text-gray-900"
-                                            >
-                                                <FontAwesomeIcon icon={faPlus} />
-                                            </button>
-                                        </div>
-                                    </div>
+                                    <QuantitySelector quantity={quantity} increaseQuantity={increaseQuantity} decreaseQuantity={decreaseQuantity} />
                                 )}
                             </div>
                         </div>
