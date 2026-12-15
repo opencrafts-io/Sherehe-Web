@@ -68,18 +68,26 @@ export const validatePaymentDetails = (paymentType: PaymentType | null, paybillN
 
     switch (paymentType) {
         case "paybill":
+            if (paybillNumber.trim().length < 5 || paybillNumber.trim().length > 6) return false;
+
             return Boolean(
                 paybillNumber.trim() &&
                 accountReference.trim(),
             );
 
         case "till":
+            if (tillNumber.trim().length < 5 || tillNumber.trim().length > 6) return false;
+
             return Boolean(tillNumber.trim());
 
         case "sendMoney":
+            if (sendMoneyNumber.trim().length !== 10) return false;
+
             return Boolean(sendMoneyNumber.trim());
 
         case "pochi":
+            if (pochiNumber.trim().length !== 10) return false;
+
             return Boolean(pochiNumber.trim());
 
         default:

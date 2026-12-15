@@ -51,6 +51,8 @@ function PaymentMethod({
         paymentType === "paybill" &&
         !paybillNumber.trim();
 
+    const isPaybillChaaractersInvalid = paybillNumber.trim().length < 5 || paybillNumber.trim().length > 6;
+
     const isAccountReferenceInvalid =
         hasAttemptedToContinue &&
         paymentType === "paybill" &&
@@ -61,15 +63,23 @@ function PaymentMethod({
         paymentType === "till" &&
         !tillNumber.trim();
 
+    const isTillNumberChaaractersInvalid = tillNumber.trim().length < 5 || tillNumber.trim().length > 6;
+
+
     const isPhoneNumberInvalid =
         hasAttemptedToContinue &&
         paymentType === "sendMoney" &&
         !sendMoneyNumber.trim();
 
+    const isPhoneNumberChaaractersInvalid = sendMoneyNumber.trim().length !== 10;
+
     const isPochiNumberInvalid =
         hasAttemptedToContinue &&
         paymentType === "pochi" &&
         !pochiNumber.trim();
+
+    const isPochiNumberChaaractersInvalid = pochiNumber.trim().length !== 10;
+
 
     const isPaymentTypeInvalid =
         hasAttemptedToContinue && !paymentType;
@@ -146,11 +156,11 @@ function PaymentMethod({
                                 setPaybillNumber(event.target.value)
                             }
                             label="Enter your paybill number"
-                            error={isPaybillInvalid}
+                            error={isPaybillInvalid || isPaybillChaaractersInvalid}
                             helperText={
                                 isPaybillInvalid
-                                    ? "Paybill number is required."
-                                    : ""
+                                    ? "Paybill number is required." : isPaybillChaaractersInvalid ? "Paybill must be 5-6 digits"
+                                        : ""
                             }
                         />
                     </div>
@@ -191,11 +201,11 @@ function PaymentMethod({
                             setTillNumber(event.target.value)
                         }
                         label="Enter your till number"
-                        error={isTillNumberInvalid}
+                        error={isTillNumberInvalid || isTillNumberChaaractersInvalid}
                         helperText={
                             isTillNumberInvalid
-                                ? "Till number is required."
-                                : ""
+                                ? "Till number is required." : isTillNumberChaaractersInvalid ? "Till number must be 5-6 digits"
+                                    : ""
                         }
                     />
                 </div>
@@ -216,11 +226,11 @@ function PaymentMethod({
                         }
                         label="Send Money Number"
                         placeholder="eg 0712345678"
-                        error={isPhoneNumberInvalid}
+                        error={isPhoneNumberInvalid || isPhoneNumberChaaractersInvalid}
                         helperText={
                             isPhoneNumberInvalid
-                                ? "Phone number is required."
-                                : "Enter the phone number that will receive your earnings."
+                                ? "Phone number is required." : isPhoneNumberChaaractersInvalid ? "Phone number must be exactly 10 digits"
+                                    : "Enter the phone number that will receive your earnings."
                         }
                     />
                 </div>
@@ -241,11 +251,11 @@ function PaymentMethod({
                         }
                         label="Pochi La Biashara Number"
                         placeholder="eg 0712345678"
-                        error={isPochiNumberInvalid}
+                        error={isPochiNumberInvalid || isPochiNumberChaaractersInvalid}
                         helperText={
                             isPochiNumberInvalid
-                                ? "Pochi number is required."
-                                : "Enter the phone number registered to your Pochi account."
+                                ? "Pochi number is required." : isPochiNumberChaaractersInvalid ? "Pochi number must be exactly 10 digits"
+                                    : "Enter the phone number registered to your Pochi account."
                         }
                     />
                 </div>
