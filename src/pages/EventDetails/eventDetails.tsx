@@ -60,6 +60,13 @@ function EventDetails() {
         event.endDate
     );
 
+    const hasEventStarted = (startDate: string): boolean => {
+        const eventStartDate = new Date(startDate);
+        const currentDate = new Date();
+
+        return eventStartDate <= currentDate;
+    };
+
     return (
         <div className="pb-24 lg:py-10">
             <div
@@ -179,8 +186,9 @@ function EventDetails() {
                         {/* Booking */}
                         <div className="hidden lg:block lg:rounded-2xl lg:border lg:border-gray-200 lg:bg-white lg:p-4 sm:shadow-sm">
                             <button
+                                disabled={hasEventStarted(event.startDate)}
                                 onClick={handleBooking}
-                                className="w-full cursor-pointer rounded-xl bg-primary py-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-60 focus:outline-none focus:ring-2 focus:ring-primary/30"
+                                className="w-full cursor-pointer rounded-xl bg-primary py-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-60 focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-primary"
                             >
                                 I'm Going
                             </button>
