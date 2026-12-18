@@ -1,4 +1,4 @@
-import { faCompass, faGaugeHigh, faRightFromBracket, faTicket, faUser, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faCompass, faRightFromBracket, faTicket, faUser, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { NavLink, useNavigate } from "react-router-dom";
 import useAuthStore from "../../stores/authStore";
@@ -108,7 +108,8 @@ function ShereheDrawer({
                                 My Tickets
                             </span>
                         </NavLink>
-                        <NavLink to="/my-organized-events" className={navLinkClass} onClick={closeDrawer}>
+                        {/* TO BE INCLUDED IN NEXT ITERATION*/}
+                        {/* <NavLink to="/my-organized-events" className={navLinkClass} onClick={closeDrawer}>
                             <FontAwesomeIcon
                                 icon={faGaugeHigh}
                                 className={fontAwesomeClass}
@@ -116,7 +117,7 @@ function ShereheDrawer({
                             <span className="font-medium">
                                 My Organized Events
                             </span>
-                        </NavLink>
+                        </NavLink> */}
                         {isAuthenticated && (
                             <NavLink to="/profile" className={navLinkClass} onClick={closeDrawer}>
                                 <FontAwesomeIcon

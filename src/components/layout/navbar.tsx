@@ -170,9 +170,10 @@ function NavBar() {
                         My Tickets
                     </NavLink>
 
-                    <NavLink to="/my-organized-events" className={navLinkClass}>
+                    {/* TO BE INCLUDED IN NEXT ITERATION*/}
+                    {/* <NavLink to="/my-organized-events" className={navLinkClass}>
                         My Organized Events
-                    </NavLink>
+                    </NavLink> */}
 
                 </div>
 

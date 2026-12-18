@@ -9,9 +9,12 @@ import EventGenre from "../../components/ui/eventGenre";
 import {
     formatEventDateTime,
     isEventMultiday,
-} from "../../utils/EventsUtils/eventUtils";
-import useAttendeesStore from "../../stores/attendeeStore";
+} from "../CreateEvent/utils/eventUtils";
 import AttendeesListing from "./components/attendeesListing";
+import DateLocationComponent from "../EventBooking/components/dateLocationComponent";
+import GlobalErrorBoundary from "../../components/errorBoundary/globalErrorBoundary";
+import usePaymentStore from "../../stores/paymentStore";
+import useTicketStore from "../../stores/ticketStore";
 
 function EventDetails() {
     const { id } = useParams();
@@ -21,23 +24,26 @@ function EventDetails() {
         (state) => state.paginatedEvents
     );
 
+    const resetPaidEvent = usePaymentStore((state) => state.resetPaidEvent);
+
+    const getTicketsByEventId = useTicketStore((state) => state.getTicketsByEventId);
+
+
     const event = paginatedEvents?.data.find(
         (event) => event.id === id
     );
 
-    const handleBooking = () => {
-        navigate("booking");
-    };
-
     if (!event) {
         return (
-            <div className="flex min-h-screen items-center justify-center px-4">
-                <p className="text-gray-600">
-                    Event not found
-                </p>
-            </div>
+            <GlobalErrorBoundary />
         );
     }
+
+    const handleBooking = () => {
+        resetPaidEvent();
+        getTicketsByEventId(event.id);
+        navigate("booking");
+    };
 
     const {
         startDate,
@@ -54,9 +60,12 @@ function EventDetails() {
         event.endDate
     );
 
-    const eventAttendees = useAttendeesStore(
-        (state) => state.attendeesByEventId[event.id]
-    );
+    const hasEventStarted = (startDate: string): boolean => {
+        const eventStartDate = new Date(startDate);
+        const currentDate = new Date();
+
+        return eventStartDate <= currentDate;
+    };
 
     return (
         <div className="pb-24 lg:py-10">
@@ -150,44 +159,7 @@ function EventDetails() {
                                 Event Date & Location
                             </h2>
 
-                            <div className="flex items-center gap-2">
-                                <FontAwesomeIcon
-                                    icon={faLocationDot}
-                                    className="text-gray-600"
-                                />
-
-                                <span className="text-gray-600">
-                                    {event.eventLocation}
-                                </span>
-                            </div>
-
-                            <div className="flex items-start gap-2">
-                                <FontAwesomeIcon
-                                    icon={faCalendarDays}
-                                    className="mt-0.5 text-gray-600"
-                                />
-
-                                {isMultidayEvent ? (
-                                    <div className="flex flex-wrap text-base items-center gap-1">
-                                        <span className="text-sm text-gray-600">
-                                            {startDate} {startTime}
-                                        </span>
-
-                                        <span className="text-gray-600 text-sm">
-                                            -
-                                        </span>
-
-                                        <span className="text-sm text-gray-600">
-                                            {endDate} {endTime}
-                                        </span>
-                                    </div>
-                                ) : (
-                                    <span className="text-gray-600 text-sm">
-                                        {startDate} · {startTime} -{" "}
-                                        {endTime}
-                                    </span>
-                                )}
-                            </div>
+                            <DateLocationComponent event={event} />
 
                         </div>
                         {/* About */}
@@ -214,8 +186,9 @@ function EventDetails() {
                         {/* Booking */}
                         <div className="hidden lg:block lg:rounded-2xl lg:border lg:border-gray-200 lg:bg-white lg:p-4 sm:shadow-sm">
                             <button
+                                disabled={hasEventStarted(event.startDate)}
                                 onClick={handleBooking}
-                                className="w-full cursor-pointer rounded-xl bg-primary py-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-60 focus:outline-none focus:ring-2 focus:ring-primary/30"
+                                className="w-full cursor-pointer rounded-xl bg-primary py-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-60 focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-primary"
                             >
                                 I'm Going
                             </button>
@@ -228,12 +201,7 @@ function EventDetails() {
                             </h2>
 
                             <AttendeesListing
-                                isLoading={
-                                    eventAttendees?.isLoading ?? true
-                                }
-                                attendees={
-                                    eventAttendees?.attendees ?? []
-                                }
+                                eventId={event.id}
                             />
                         </div>
                     </div>

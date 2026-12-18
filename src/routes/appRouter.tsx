@@ -10,51 +10,91 @@ import AuthLoadingScreen from "../pages/AuthLoading/authLoadingScreen";
 import Profile from "../pages/Profile/profile";
 import MyTickets from "../pages/MyTickets/myTickets";
 import MyOrganizedEvents from "../pages/MyOrganizedEvents/myOrganizedEvents";
+import TicketPage from "../pages/ticketPage/ticketPage";
+import EventAttendedEvents from "../pages/eventAttendedEvents/eventAttendedEvents";
+import OrganizerDashboard from "../pages/organizerDashboard/organizerDashboard";
+import RequireAuth from "./requireAuth";
+import RootLayout from "./routeLayout";
+import GlobalErrorBoundary from "../components/errorBoundary/globalErrorBoundary";
+import PaymentConfirmation from "../pages/EventBooking/paymentConfirmation";
+import FreeTicketBooked from "../pages/EventBooking/freeTicketBooked";
 
 export const router = createBrowserRouter([
     {
-        element: <AppLayout />,
+        element: <RootLayout />,
+        errorElement: <GlobalErrorBoundary />,
         children: [
             {
-                path: "dashboard",
-                element: <EventListing />,
+                element: <AppLayout />,
+                children: [
+                    {
+                        path: "dashboard",
+                        element: <EventListing />,
+                    },
+                    {
+                        path: "events/:id",
+                        element: <EventDetails />,
+                    },
+                    {
+                        element: <RequireAuth />,
+                        children: [
+                            {
+                                path: "events/:id/booking",
+                                element: <EventBooking />,
+                            },
+                            {
+                                path: "event/:id/payment-confirmation",
+                                element: <PaymentConfirmation />
+                            },
+                            {
+                                path: "event/:id/free-ticket-booked",
+                                element: <FreeTicketBooked />
+                            },
+                            {
+                                path: "create-event",
+                                element: <CreateEvent />,
+                            },
+                            {
+                                path: "profile",
+                                element: <Profile />,
+                            },
+                            {
+                                path: "my-tickets",
+                                element: <MyTickets />,
+                            },
+                            {
+                                path: "my-ticket/:id",
+                                element: <TicketPage />,
+                            },
+                            {
+                                path: "my-ticket/event/:id",
+                                element: <EventAttendedEvents />,
+                            },
+                            {
+                                path: "my-organized-events",
+                                element: <MyOrganizedEvents />,
+                            },
+                            {
+                                path: "events/organized/:id",
+                                element: <OrganizerDashboard />,
+                            },
+                        ],
+                    },
+
+                ],
             },
             {
-                path: "events/:id",
-                element: <EventDetails />,
+                path: "/",
+                element: <AuthLoadingScreen />,
             },
             {
-                path: "events/:id/booking",
-                element: <EventBooking />,
+                path: "login",
+                element: < LoginScreen />
             },
             {
-                path: "create-event",
-                element: <CreateEvent />,
-            },
-            {
-                path: "profile",
-                element: <Profile />,
-            },
-            {
-                path: "my-tickets",
-                element: <MyTickets />,
-            },
-            {
-                path: "my-organized-events",
-                element: <MyOrganizedEvents />,
+                path: "auth/callback",
+                element: < AuthCallBack />
             },
         ],
-    },
-    {
-        path: "/",
-        element: <AuthLoadingScreen />,
-    },
-    {
-        path: "login",
-        element: < LoginScreen />
-    },
-    {
-        path: "auth/callback",
-        element: < AuthCallBack />
     },
 ]);

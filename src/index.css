@@ -7,3 +7,38 @@
     --color-primary-95: #F7EDFF;
     --color-primary-100: #FFFFFF;
 }
+
+@keyframes success-pop {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.animate-success-pop {
+    animation: success-pop 0.5s ease-out forwards;
+}
+
+@keyframes progress {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.animate-progress {
+    animation: progress 4s linear forwards;
+}
